@@ -1,6 +1,7 @@
 import { getPosts } from "@/app/utils/utils";
-import { Column, Heading } from "@/once-ui/components";
-import { Projects } from "@/components/work/Projects";
+import { Column } from "@/once-ui/components";
+import { WorkGrid } from "@/components/work/WorkGrid";
+import styles from "@/components/work/WorkGrid.module.scss";
 import { baseURL } from "@/app/resources";
 import { person, work } from "@/app/resources/content";
 
@@ -37,7 +38,7 @@ export default function Work() {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
 
   return (
-    <Column maxWidth="m">
+    <Column maxWidth="m" gap="xl" className={styles.page}>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -47,8 +48,8 @@ export default function Work() {
             "@type": "CollectionPage",
             headline: work.title,
             description: work.description,
-            url: `https://${baseURL}/projects`,
-            image: `${baseURL}/og?title=Design%20Projects`,
+            url: `https://${baseURL}/work`,
+            image: `https://${baseURL}/og?title=${encodeURIComponent(work.title)}`,
             author: {
               "@type": "Person",
               name: person.name,
@@ -57,16 +58,22 @@ export default function Work() {
               "@type": "CreativeWork",
               headline: project.metadata.title,
               description: project.metadata.summary,
-              url: `https://${baseURL}/projects/${project.slug}`,
-              image: `${baseURL}/${project.metadata.image}`,
+              url: `https://${baseURL}/work/${project.slug}`,
+              image: project.metadata.images?.[0]
+                ? `https://${baseURL}${project.metadata.images[0]}`
+                : undefined,
             })),
           }),
         }}
       />
-      <Heading marginBottom="l" variant="display-strong-s">
-        {work.title}
-      </Heading>
-      <Projects />
+
+      <div className={styles.header}>
+        <p className={styles.eyebrow}>Portfolio</p>
+        <h1 className={styles.heading}>{work.title}</h1>
+        <p className={styles.subheading}>{work.description}</p>
+      </div>
+
+      <WorkGrid />
     </Column>
   );
 }

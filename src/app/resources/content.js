@@ -111,8 +111,14 @@ const about = {
         ],
         images: [
           {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "DevOps dashboard",
+            src: "/images/projects/ai-devops-saas/cover.png",
+            alt: "AI DevOps SaaS platform",
+            width: 16,
+            height: 9,
+          },
+          {
+            src: "/images/projects/commercial-clients/cover.png",
+            alt: "Commercial client web projects",
             width: 16,
             height: 9,
           },
@@ -137,8 +143,14 @@ const about = {
         ],
         images: [
           {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Responsive UI system",
+            src: "/images/projects/iot-fuel-monitor/cover.png",
+            alt: "IoT fuel monitoring dashboard",
+            width: 16,
+            height: 9,
+          },
+          {
+            src: "/images/projects/developershub/cover.png",
+            alt: "Developers Hub agency platform",
             width: 16,
             height: 9,
           },
@@ -169,8 +181,10 @@ const about = {
         description: <>NestJS, Node.js, PostgreSQL, Prisma ORM, Firebase, Supabase.</>,
         images: [
           {
-            src: "/images/projects/project-01/cover-02.jpg",
-            alt: "Backend & Database",
+            src: "/images/projects/iot-fuel-monitor/cover.png",
+            alt: "Backend and database systems",
+            width: 16,
+            height: 9,
           },
         ],
       },
@@ -179,8 +193,10 @@ const about = {
         description: <>React, Next.js, TypeScript, Tailwind CSS, accessibility, and responsive design.</>,
         images: [
           {
-            src: "/images/cover.png",
+            src: "/images/projects/burgerbite/cover.png",
             alt: "Frontend and UI design",
+            width: 16,
+            height: 9,
           },
         ],
       },
@@ -189,8 +205,10 @@ const about = {
         description: <>AWS (EC2, S3, RDS, Lambda), Docker, Kubernetes, CI/CD pipelines, GitHub Actions.</>,
         images: [
           {
-            src: "/images/projects/project-01/cover-03.jpg",
-            alt: "DevOps & Cloud",
+            src: "/images/projects/ai-devops-saas/cover.png",
+            alt: "DevOps and cloud infrastructure",
+            width: 16,
+            height: 9,
           },
         ],
       },
@@ -199,8 +217,10 @@ const about = {
         description: <>Figma, design systems, prototypes, wireframes, and handoff-ready UI specs.</>,
         images: [
           {
-            src: "/images/projects/project-01/cover-04.jpg",
-            alt: "UI Design",
+            src: "/images/projects/drivehub/cover.png",
+            alt: "UI design and product interfaces",
+            width: 16,
+            height: 9,
           },
         ],
       },
