@@ -25,10 +25,11 @@ export async function generateMetadata() {
       type: "website",
     },
     robots: {
-      index: true,
+      // The posts are still template text. Set both to true once they're yours.
+      index: false,
       follow: true,
       googleBot: {
-        index: true,
+        index: false,
         follow: true,
         "max-video-preview": -1,
         "max-image-preview": "large",
@@ -39,7 +40,7 @@ export async function generateMetadata() {
 }
 
 const primary = localFont({
-  src: "../../public/fonts/Inter.ttf",
+  src: "../../../public/fonts/Inter.ttf",
   variable: "--font-primary",
   display: "swap",
 });

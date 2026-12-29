@@ -13,6 +13,12 @@ const nextConfig = {
     // You can remove this once lint issues are resolved.
     ignoreDuringBuilds: true,
   },
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: false },
+      { source: "/work", destination: "/#projects", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       {
