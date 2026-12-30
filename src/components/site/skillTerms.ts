@@ -77,7 +77,11 @@ export const terms: Term[] = [
   custom("Lambda", /\bLambda\b/g),
 
   // Hardware and web3
-  ...["ESP8266", "Arduino", "IoT", "Web3", "SEO"].map(word),
+  ...["ESP8266", "Arduino", "IoT", "Web3", "SEO", "Ethereum", "Remix IDE", "Hardhat", "Foundry"].map(word),
+  custom("Smart contracts", /\bsmart[\s-]contracts?\b/gi),
+  custom("Token swaps", /\btoken[\s-]swap(?:s|ping)?\b/gi),
+  custom("ERC-20", /\bERC-?20\b/gi),
+  custom("USDT", /\bUSDT\b|\bTether\b/gi),
 ];
 
 export type Range = [start: number, end: number];

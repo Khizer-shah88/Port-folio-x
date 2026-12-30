@@ -1,0 +1,42 @@
+---
+title: "Token Swap — A Solidity contract that generates and swaps a token"
+publishedAt: "2026-12-30"
+summary: "A sample Ethereum contract that generates a token, KHZ, swaps it for ETH from a shared pool, and shows what each transaction costs in gas."
+images:
+  - "/images/projects/token-swap/cover.webp"
+team:
+  - name: "Khizer Shah"
+    role: "Software Engineer"
+    avatar: "/images/avatar.jpg"
+    linkedIn: "https://www.linkedin.com/in/khizer-shah-418744355"
+---
+
+## Overview
+
+Token Swap is one Solidity contract with three jobs: generate KHZ tokens, sell them for ETH, and buy them back. The demo on the home page follows the same rules in the browser, so anyone can try it without a wallet.
+
+## How a swap is priced
+
+The contract holds a pool of ETH and a pool of KHZ. Multiply the two and you get a number that a swap never lowers. Taking KHZ out means putting enough ETH in to keep it up, so each purchase makes the next one slightly dearer.
+
+- **Fee**: 0.3% of every swap stays in the pool.
+- **Price protection**: the caller sends the least they will accept, and the contract cancels the swap if the price has moved past it.
+- **Generating tokens**: only the wallet that deployed the contract can do it.
+
+## What the gas costs
+
+Every transaction pays for the work it does, measured in gas. The fee is the gas used times the gas price, and one ETH is a billion gwei.
+
+- **Buy KHZ**: 32,452 gas. At 20 gwei that is 0.000649 ETH.
+- **Sell KHZ**: 39,727 gas, or 0.000795 ETH.
+- **Generate KHZ**: 31,809 gas, or 0.000636 ETH.
+
+A wallet’s first KHZ costs about 17,000 gas more, because the contract has to fill an empty storage slot. These figures come from compiling the contract and running it in a local EVM.
+
+## The contract
+
+To run it, paste it into a new file in [Remix](https://remix.ethereum.org), compile it, and deploy it with some test ETH to fill the pool.
+
+<Contract />
+
+This is sample code. It hasn’t been audited, and KHZ keeps only the basics of a token, so it isn’t a full ERC-20.

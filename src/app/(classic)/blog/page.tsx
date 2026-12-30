@@ -1,13 +1,13 @@
 import { Column, Flex, Heading } from "@/once-ui/components";
 import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
-import { baseURL } from "@/app/resources";
+import { baseURL, shareImage } from "@/app/resources";
 import { blog, person, newsletter } from "@/app/resources/content";
 
 export async function generateMetadata() {
   const title = blog.title;
   const description = blog.description;
-  const ogImage = `https://${baseURL}/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://${baseURL}${shareImage(title)}`;
 
   return {
     title,
@@ -46,7 +46,7 @@ export default function Blog() {
             headline: blog.title,
             description: blog.description,
             url: `https://${baseURL}/blog`,
-            image: `${baseURL}/og?title=${encodeURIComponent(blog.title)}`,
+            image: `${baseURL}${shareImage(blog.title)}`,
             author: {
               "@type": "Person",
               name: person.name,
@@ -65,7 +65,8 @@ export default function Blog() {
         <Posts range={[1, 3]} thumbnail />
         <Posts range={[4]} columns="2" />
       </Column>
-      {newsletter.display && <Mailchimp newsletter={newsletter} />}
+      {/* The signup posts to a server route, which GitHub Pages does not have. */}
+      {newsletter.display && !process.env.NEXT_PUBLIC_STATIC_EXPORT && <Mailchimp newsletter={newsletter} />}
     </Column>
   );
 }

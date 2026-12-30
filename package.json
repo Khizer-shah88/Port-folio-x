@@ -3,7 +3,8 @@
   "version": "1.3.0",
   "scripts": {
     "dev": "next dev",
-    "export": "next export",
+    "export": "node scripts/export-github-pages.mjs",
+    "resume": "node scripts/build-resume.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

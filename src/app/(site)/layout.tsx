@@ -3,7 +3,7 @@ import "./site.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
-import { baseURL } from "@/app/resources";
+import { baseURL, shareImage } from "@/app/resources";
 import { profile } from "@/app/resources/site";
 
 const display = localFont({
@@ -21,7 +21,7 @@ const text = localFont({
 });
 
 const title = `${profile.name} | ${profile.role}`;
-const image = `/og?title=${encodeURIComponent(profile.role)}`;
+const image = shareImage(profile.role);
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${baseURL}`),

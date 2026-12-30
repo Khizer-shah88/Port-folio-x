@@ -8,10 +8,12 @@ import { CopyEmail } from "@/components/site/CopyEmail";
 import { CvCheck } from "@/components/site/CvCheck";
 import { DevMateDemo } from "@/components/site/DevMateDemo";
 import { DriveDemo } from "@/components/site/DriveDemo";
+import { EmailLink } from "@/components/site/EmailLink";
 import { FuelDemo } from "@/components/site/FuelDemo";
 import { HeroLines } from "@/components/site/HeroLines";
 import { MaxPayDemo } from "@/components/site/MaxPayDemo";
 import { ScrollMotion } from "@/components/site/ScrollMotion";
+import { Web3Demo } from "@/components/site/Web3Demo";
 
 const person = {
   "@context": "https://schema.org",
@@ -53,9 +55,9 @@ export default function Home() {
               <a className="button" href={profile.resume} target="_blank" rel="noopener">
                 Résumé
               </a>
-              <a className="button quiet" href={`mailto:${profile.email}`}>
+              <EmailLink className="button quiet" email={profile.email}>
                 Email me
-              </a>
+              </EmailLink>
             </div>
           </div>
         </div>
@@ -139,6 +141,54 @@ export default function Home() {
           </article>
         </section>
 
+        <section className="dark">
+          <article className="wrap project web3" id="token-swap">
+            <h3>Token Swap</h3>
+            <div className="tell">
+              <p>My Solidity contract generates a token, KHZ, and swaps it for ETH. Send a transaction and watch the gas fee.</p>
+              <p className="stack">Solidity, Ethereum, Remix IDE</p>
+              <p>
+                <Link href="/work/solidity-token-swap">See the whole contract</Link>
+              </p>
+            </div>
+            <Image
+              className="web3-banner"
+              src="/images/projects/token-swap/cover.webp"
+              alt="Solidity code for a token swap beside an ETH coin turning into a KHZ coin"
+              width={1600}
+              height={900}
+              sizes="(max-width: 960px) 100vw, 58vw"
+            />
+            <Web3Demo />
+            <details>
+              <summary>How Token Swap works</summary>
+              <div className="columns">
+                <div>
+                  <h4>The pool sets the price</h4>
+                  <p>
+                    The contract holds ETH and KHZ. Buying KHZ leaves less of it in the pool, so the next one costs a
+                    little more. Each swap pays a 0.3% fee.
+                  </p>
+                </div>
+                <div>
+                  <h4>Gas, turned into money</h4>
+                  <p>
+                    Gas used times the gas price gives the fee in gwei, and a billion gwei is one ETH. The gas figures
+                    come from running this contract in a local EVM.
+                  </p>
+                </div>
+                <div>
+                  <h4>It all happens, or none of it</h4>
+                  <p>
+                    If the price moves too far or the wallet is short, the contract undoes the swap. Only the owner can
+                    generate new tokens.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </article>
+        </section>
+
         <article className="wrap project burger" id="burgerbite">
           <h3>BurgerBite</h3>
           <div className="tell">
@@ -170,40 +220,6 @@ export default function Home() {
             </div>
           </details>
         </article>
-
-        <section className="dark">
-          <article className="wrap project drive" id="drive-hub">
-            <h3>Drive Hub</h3>
-            <DriveDemo />
-            <div className="tell">
-              <p>My car rental app finds cars near you, and a booked car disappears for everyone else.</p>
-              <p className="stack">React Native, Firebase, Redux, Google Maps</p>
-              <p>
-                <a href="https://github.com/Khizer-shah88/Drive-Hub">Code on GitHub</a>
-              </p>
-            </div>
-            <details>
-              <summary>How Drive Hub works</summary>
-              <div className="columns">
-                <div>
-                  <h4>One codebase, two platforms</h4>
-                  <p>The same React Native app runs on iOS and Android, with Redux holding each booking in progress.</p>
-                </div>
-                <div>
-                  <h4>Everyone sees the same cars</h4>
-                  <p>Firebase syncs availability to every phone, and its listeners are set up to avoid double bookings.</p>
-                </div>
-                <div>
-                  <h4>A map that stays quick</h4>
-                  <p>
-                    Nearby pins are grouped together, so a crowded area still scrolls smoothly.{" "}
-                    <Link href="/work/drivehub-car-rental">Read the case study</Link>.
-                  </p>
-                </div>
-              </div>
-            </details>
-          </article>
-        </section>
 
         <section className="tint">
           <article className="wrap project maxpay" id="maxpayads">
@@ -238,6 +254,40 @@ export default function Home() {
                   <p>
                     A CPC table sets each click’s value, from $0.10 in the US to $0.02 in Pakistan. A new publisher
                     keeps the full rate unless an admin sets a custom share.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <section className="dark">
+          <article className="wrap project drive" id="drive-hub">
+            <h3>Drive Hub</h3>
+            <DriveDemo />
+            <div className="tell">
+              <p>My car rental app finds cars near you, and a booked car disappears for everyone else.</p>
+              <p className="stack">React Native, Firebase, Redux, Google Maps</p>
+              <p>
+                <a href="https://github.com/Khizer-shah88/Drive-Hub">Code on GitHub</a>
+              </p>
+            </div>
+            <details>
+              <summary>How Drive Hub works</summary>
+              <div className="columns">
+                <div>
+                  <h4>One codebase, two platforms</h4>
+                  <p>The same React Native app runs on iOS and Android, with Redux holding each booking in progress.</p>
+                </div>
+                <div>
+                  <h4>Everyone sees the same cars</h4>
+                  <p>Firebase syncs availability to every phone, and its listeners are set up to avoid double bookings.</p>
+                </div>
+                <div>
+                  <h4>A map that stays quick</h4>
+                  <p>
+                    Nearby pins are grouped together, so a crowded area still scrolls smoothly.{" "}
+                    <Link href="/work/drivehub-car-rental">Read the case study</Link>.
                   </p>
                 </div>
               </div>
@@ -361,13 +411,16 @@ export default function Home() {
       <footer className="dark contact">
         <div className="wrap">
           <h2 id="contact">Get in touch</h2>
-          <a className="email" href={`mailto:${profile.email}`}>
+          <EmailLink className="email" email={profile.email}>
             {profile.email.split("@")[0]}
             <wbr />@{profile.email.split("@")[1]}
-          </a>
+          </EmailLink>
           <ul>
             <li>
               <CopyEmail email={profile.email} />
+            </li>
+            <li>
+              <a href={`mailto:${profile.email}`}>Open email app</a>
             </li>
             <li>
               <a href={profile.github}>GitHub</a>

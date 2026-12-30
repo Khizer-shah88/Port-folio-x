@@ -1,4 +1,11 @@
-const baseURL = "port-folio-x-dtcx.vercel.app";
+// The GitHub Pages build sets this to khizer-shah88.github.io. Vercel keeps the address below.
+const baseURL = process.env.NEXT_PUBLIC_SITE_HOST || "port-folio-x-dtcx.vercel.app";
+
+// Vercel draws a share image for each page. GitHub Pages can only serve a fixed one.
+const shareImage = (title) =>
+  process.env.NEXT_PUBLIC_STATIC_EXPORT
+    ? "/og.png"
+    : `/og?title=${encodeURIComponent(title)}`;
 
 const routes = {
   "/": true,
@@ -101,4 +108,4 @@ const mailchimp = {
   },
 };
 
-export { routes, protectedRoutes, effects, style, display, mailchimp, baseURL };
+export { routes, protectedRoutes, effects, style, display, mailchimp, baseURL, shareImage };

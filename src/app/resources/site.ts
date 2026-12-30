@@ -17,6 +17,13 @@ export const profile = {
 
 export const moreProjects = [
   {
+    name: "Web3 smart contracts",
+    line: "Token generation, token swaps and USDT.",
+    stack: "Solidity, Remix IDE, Ethereum, USDT",
+    body: "I wrote Solidity smart contracts for a client in Remix, the Ethereum IDE. The work covered generating tokens, working with USDT (Tether), token swaps, and converting gas amounts into ETH fees.",
+    links: [],
+  },
+  {
     name: "Vega Navigator",
     line: "A career guidance platform for exploring career paths.",
     stack: "Laravel, Next.js, MySQL, Azure",
@@ -55,8 +62,9 @@ export const skills = [
   },
   {
     area: "APIs and hardware",
-    items: "REST, JWT, OAuth2, webhooks, ESP8266, Arduino, Solidity",
+    items: "REST, JWT, OAuth2, webhooks, ESP8266, Arduino",
   },
+  { area: "Web3", items: "Solidity, Remix IDE, Ethereum, smart contracts, token generation, token swaps, gas conversion" },
 ];
 
 export const experience = [

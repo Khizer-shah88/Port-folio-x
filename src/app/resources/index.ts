@@ -7,6 +7,7 @@ export {
   display,
   mailchimp,
   baseURL,
+  shareImage,
 } from "@/app/resources/config";
 export {
   person,

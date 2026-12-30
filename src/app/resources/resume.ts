@@ -1,5 +1,5 @@
 // The text of public/resume.pdf, shown and searched in the CV Check section.
-// When you change the PDF, change this too.
+// After changing it, run `npm run resume` to rebuild the PDF.
 
 export type ResumeEntry = {
   title: string;
@@ -13,7 +13,7 @@ export const resume = {
   role: "Software Engineer",
   contact: "khizershah493@gmail.com | +92 317 3555632 | Lahore, Pakistan",
   summary:
-    "Software Engineer with 2+ years of experience building scalable web applications, cloud infrastructure, and AI-powered solutions. Skilled in PHP Laravel, Next.js, React, NestJS, Node.js, Docker, AWS, and CI/CD, with hands-on experience integrating LLMs (OpenAI API, GPT), and automating DevOps workflows with generative AI. Experienced in REST API design, containerized deployments, and database and application performance optimization.",
+    "Software Engineer with 2+ years of experience building scalable web applications, cloud infrastructure, and AI-powered solutions. Skilled in PHP Laravel, Next.js, React, NestJS, Node.js, Docker, AWS, and CI/CD, with hands-on experience integrating LLMs (OpenAI API, GPT), and automating DevOps workflows with generative AI. Experienced in REST API design, containerized deployments, and database and application performance optimization. Also works in Web3, writing Solidity smart contracts for token generation and swaps.",
   work: [
     {
       title: "TABSGI Trans Atlantic Business Solutions (TGI)",
@@ -60,10 +60,8 @@ export const resume = {
       "Cloud & DevOps",
       "AWS (EC2, S3, Lambda), Docker, Kubernetes, Linux, Nginx, CI/CD, GitHub Actions, Prometheus, Grafana",
     ],
-    [
-      "APIs, Auth & Tools",
-      "REST API, JWT, OAuth2, Webhooks, ESP8266, Arduino, Serial Communication, Git, Web3, Solidity",
-    ],
+    ["Web3", "Solidity, Remix IDE, Ethereum, Smart Contracts, Token Generation, Token Swaps, Gas Conversion"],
+    ["APIs, Auth & Tools", "REST API, JWT, OAuth2, Webhooks, ESP8266, Arduino, Serial Communication, Git"],
   ] as [string, string][],
   projects: [
     {
@@ -78,6 +76,14 @@ export const resume = {
       points: [
         "Built AI-powered CI/CD and cloud automation SaaS using Next.js, OpenAI, GitHub OAuth, Docker, GitHub Actions, and AWS.",
         "Built subscription dashboard for AWS EC2 deployment.",
+      ],
+    },
+    {
+      title: "Web3 Smart Contracts",
+      aside: ["Solidity, Remix IDE, Ethereum, USDT"],
+      points: [
+        "Developed Solidity smart contracts in Remix for a client, covering token generation and work with USDT (Tether).",
+        "Worked on token swaps and converted gas amounts between gwei and ETH to work out transaction fees.",
       ],
     },
     {

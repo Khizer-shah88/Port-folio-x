@@ -207,6 +207,47 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 .pipe li.no { opacity: 0.6; }
 .pipe li.idle { opacity: 0.55; }
 
+/* Token Swap */
+.dark .chip { border-color: rgb(248 233 223 / 0.4); }
+.dark .chip:hover { border-color: var(--pale); }
+.dark .chip[aria-pressed="true"] { border-color: var(--mark); color: var(--mark); }
+.chip:disabled { cursor: default; }
+.web3-banner { width: 100%; border: 1px solid rgb(248 233 223 / 0.3); border-radius: 0.25rem; }
+.web3-demo { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); }
+.web3-controls { display: grid; align-content: start; gap: 0.75rem; }
+.web3-controls > :is(.label, .web3-gas):not(:first-child) { margin-top: 0.75rem; }
+.web3-gas { display: grid; gap: 0.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.web3-gas input { width: 100%; accent-color: var(--mark); }
+.web3-fee { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem; margin-block: 0.25rem 0.75rem; }
+.web3-fee dt { font-size: 1rem; }
+.web3-fee dd { font: 400 clamp(1.25rem, 1.9vw, 1.9rem) / 1.2 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.web3-small { min-height: 3em; font-size: 1rem; opacity: 0.8; }
+.web3-chain { display: grid; align-content: start; gap: 1.25rem; min-width: 0; }
+.web3-flow { display: grid; grid-template-columns: auto minmax(3rem, 1fr) auto; align-items: center; gap: 1rem; font-variant-numeric: tabular-nums; }
+.web3-flow dl { min-width: 9.5rem; padding: 0.8rem 1rem; border: 1.5px solid rgb(248 233 223 / 0.4); border-radius: 0.25rem; }
+.web3-flow dt { font-weight: 650; }
+.web3-lane { position: relative; height: 5rem; background: linear-gradient(var(--pale), var(--pale)) center / 100% 1.5px no-repeat; container-type: inline-size; }
+.coin { position: absolute; left: 0; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; opacity: 0; font: 650 1.1rem/1 var(--text); }
+.coin.eth { top: 0; background: var(--pale); color: var(--ink); }
+.coin.khz { bottom: 0; background: var(--mark); color: var(--ink); }
+.web3-code { position: relative; overflow: hidden; border-radius: 0.25rem; background: var(--ink); }
+.web3-code p { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 1.25rem 0; font-size: 1rem; font-weight: 600; }
+.web3-code button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.web3-code pre { display: block; min-height: 18.5rem; margin: 0; padding: 0.9rem 1.25rem 1.25rem; overflow-x: auto; }
+.web3-code pre, .case-code { font: 400 0.95rem/1.6 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
+.case-code { margin: 0 0 1.5rem; padding: 1.25rem; overflow-x: auto; border-radius: 0.25rem; background: var(--ink); color: var(--pale); }
+.sol-word { color: var(--mark); }
+.sol-type { color: #c5b8ff; }
+.sol-number { color: #ffd9a0; }
+.sol-quiet { opacity: 0.7; }
+.web3-blocks { display: flex; gap: 1.25rem; min-height: 4rem; overflow: hidden; }
+.web3-blocks li { position: relative; flex: 0 1 7rem; padding: 0.45rem 0.7rem; border: 1.5px solid var(--mark); border-radius: 0.25rem; font-weight: 650; line-height: 1.3; }
+.web3-blocks li:not(:first-child)::before { content: ""; position: absolute; top: 50%; right: calc(100% + 1.5px); width: 1.25rem; height: 1.5px; background: var(--mark); }
+.web3-blocks span { display: block; font-size: 1rem; font-weight: 400; white-space: nowrap; }
+.web3-blocks .bad { border-style: dashed; }
+.web3-blocks .next { display: grid; align-items: center; border-color: rgb(248 233 223 / 0.5); border-style: dashed; font-weight: 400; }
+.web3-note { min-height: 3em; font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.4; }
+
 .cv { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; padding-bottom: 0; }
 .project.cv > * { grid-column: 1; }
 .cv > h3 { font-size: clamp(2.6rem, 7vw, 7.25rem); }
@@ -320,7 +361,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .hero-title { align-content: space-between; gap: 2.5rem; }
   .hero h1 { font-size: 21vw; }
   .hero-intro { grid-area: 2 / 1; justify-self: start; width: 100%; max-width: 27rem; }
-  .project, .fuel, .drive, .cv, .maxpay, .maxpay-demo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .project, .fuel, .drive, .cv, .maxpay, .maxpay-demo, .web3-demo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .project > * { grid-area: auto; }
   .project.cv > .sheet-link { grid-area: auto; }
   .cv > h3 { font-size: clamp(2.6rem, 9.4vw, 9.5rem); }
@@ -337,6 +378,16 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .hero nav { justify-content: space-between; gap: 0.5rem; padding-block: 0.6rem; }
   .columns, .cv .columns.two, .burger-demo, .maxpay-demo { grid-template-columns: minmax(0, 1fr); }
   .editor textarea { min-height: 24rem; font-size: 0.875rem; }
+  .web3-flow { grid-template-columns: auto minmax(2.5rem, 1fr) auto; gap: 0.5rem; font-size: 1rem; }
+  .web3-flow dl { min-width: 0; padding: 0.6rem 0.7rem; }
+  .web3-code pre, .case-code { font-size: 0.8rem; }
+  .web3-code pre { min-height: 16.5rem; }
+  .web3-fee { gap: 0.5rem; }
+  .web3-fee dd { font-size: 1.1rem; }
+  .web3-blocks { gap: 0.8rem; }
+  .web3-blocks li { padding-inline: 0.45rem; }
+  .web3-blocks li:nth-last-child(n + 4) { display: none; }
+  .web3-blocks li:not(:first-child)::before { width: 0.8rem; }
   .pin { width: 2.25rem; height: 2.25rem; padding: 0; border-radius: 50%; }
   .pin span { display: none; }
   .pin.taken { opacity: 0.6; }
@@ -410,6 +461,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
   .pipe li:nth-child(2), .pipe li:nth-child(2)::before { animation-delay: 0.2s; }
   .pipe li:nth-child(3), .pipe li:nth-child(3)::before { animation-delay: 0.4s; }
 
+  .buy .eth, .sell .khz { animation: cross 1.1s ease-in-out; }
+  .buy .khz, .sell .eth, .mint .khz { animation: cross 1.1s ease-in-out reverse; }
+  .web3-blocks li { animation: pop 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+
   .scan { animation: scan 1.1s ease-in-out; }
   .sheet mark { animation: marker 0.6s 0.25s ease-out backwards; }
   .cv-job dl { animation: rise 0.5s ease-out; }
@@ -421,6 +476,7 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 @keyframes travel { from { opacity: 1; transform: translateX(-100%); } 90% { opacity: 1; } to { opacity: 0; transform: none; } }
 @keyframes sweep { from { opacity: 0.9; transform: scale(0.05); } 75%, to { opacity: 0; transform: scale(1); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cross { from { opacity: 0; transform: none; } 15%, 85% { opacity: 1; } to { opacity: 0; transform: translateX(calc(100cqw - 100%)) rotate(360deg); } }
 @keyframes scan { from { opacity: 1; transform: translateY(-100%); } 85% { opacity: 1; } to { opacity: 0; transform: none; } }
 @keyframes marker { from { background-size: 0 100%; } }
 @media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }

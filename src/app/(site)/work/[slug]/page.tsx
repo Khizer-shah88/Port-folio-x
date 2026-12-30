@@ -3,8 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 
+import { shareImage } from "@/app/resources";
 import { profile } from "@/app/resources/site";
 import { getPosts } from "@/app/utils/utils";
+import { EmailLink } from "@/components/site/EmailLink";
+import { SolidityCode } from "@/components/site/SolidityCode";
+import { source } from "@/components/site/web3Contract";
 
 type Props = { params: { slug: string } };
 
@@ -19,7 +23,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const project = find(params.slug);
   if (!project) return {};
   const { title, summary } = project.metadata;
-  const image = `/og?title=${encodeURIComponent(title)}`;
+  const image = shareImage(title);
   return {
     title,
     description: summary,
@@ -36,6 +40,15 @@ function Illustration({ src, alt = "" }: { src?: string; alt?: string }) {
       <img src={src} alt={alt} loading="lazy" />
       <span>{alt ? `${alt} (illustration)` : "Illustration"}</span>
     </span>
+  );
+}
+
+function Contract() {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: long lines scroll, so it needs keyboard focus
+    <pre className="case-code" tabIndex={0} aria-label="KhzSwap.sol">
+      <SolidityCode code={source} />
+    </pre>
   );
 }
 
@@ -66,11 +79,11 @@ export default function CaseStudy({ params }: Props) {
       </header>
       <main className="wrap case-body">
         {images[0] && <Illustration src={images[0]} alt={name} />}
-        <MDXRemote source={project.content} components={{ img: Illustration }} />
+        <MDXRemote source={project.content} components={{ img: Illustration, Contract }} />
         <p className="case-end">
-          <a className="button" href={`mailto:${profile.email}`}>
+          <EmailLink className="button" email={profile.email}>
             Email me
-          </a>
+          </EmailLink>
         </p>
       </main>
     </>
